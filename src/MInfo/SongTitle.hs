@@ -42,6 +42,14 @@ import DateImprecise.DateImprecise       ( dateImprecise )
 import DateImprecise.DateImpreciseRange  ( DateImpreciseRange
                                          , dateImpreciseRange )
 
+-- fpath -------------------------------
+
+import FPath.Error.FPathComponentError ( AsFPathComponentError )
+import FPath.FileLike                  ( (⊙) )
+import FPath.FilenameExtension         ( fe )
+import FPath.PathComponent             ( PathComponent, parsePathC, pc )
+import FPath.RelFile                   ( RelFile, relfile )
+
 -- more-unicode ------------------------
 
 import Data.MoreUnicode.Applicative  ( (∤) )
@@ -54,13 +62,6 @@ import Data.MoreUnicode.Semigroup    ( (◇) )
 -- natural -----------------------------
 
 import Natural  ( length )
-
--- fpath -------------------------------
-
-import FPath.Error.FPathComponentError ( AsFPathComponentError )
-import FPath.FileLike                  ( (⊙) )
-import FPath.PathComponent             ( PathComponent, parsePathC, pc )
-import FPath.RelFile                   ( RelFile, relfile )
 
 -- mtl ---------------------------------
 
@@ -243,7 +244,7 @@ fileNames inf =
 
 flacName ∷ (AsInfoError ε, MonadError ε η) ⇒
            ReleaseInfo → ℕ → Track → η PathComponent
-flacName r n t = fileName r n t ⊲ (⊙ [pc|flac|])
+flacName r n t = fileName r n t ⊲ (⊙ [fe|flac|])
 
 --------------------
 
@@ -259,7 +260,7 @@ flacNameTests =
 
 flacNames ∷ (AsInfoError ε, AsFPathComponentError ε, MonadError ε η) ⇒
              Info → η [RelFile]
-flacNames = fmap (⊙ [pc|flac|]) ⩺ fileNames
+flacNames = fmap (⊙ [fe|flac|]) ⩺ fileNames
 
 --------------------
 
@@ -283,11 +284,11 @@ flacNamesTests =
 
 mp3Name ∷ (AsInfoError ε, MonadError ε η) ⇒
           ReleaseInfo → ℕ → Track → η PathComponent
-mp3Name r n t = fileName r n t ⊲ (⊙ [pc|mp3|])
+mp3Name r n t = fileName r n t ⊲ (⊙ [fe|mp3|])
 
 mp3Names ∷ (AsInfoError ε, AsFPathComponentError ε, MonadError ε η) ⇒
            Info → η [RelFile]
-mp3Names = fmap (⊙ [pc|mp3|]) ⩺ fileNames
+mp3Names = fmap (⊙ [fe|mp3|]) ⩺ fileNames
 
 --------------------
 

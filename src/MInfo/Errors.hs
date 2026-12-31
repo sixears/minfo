@@ -44,7 +44,7 @@ import Control.Lens.Review  ( (#) )
 
 -- monaderror-io -----------------------
 
-import MonadError.IO.Error  ( AsIOError( _IOError ) )
+import MonadError.IO.IOError  ( AsIOError( _IOError ) )
 
 -- more-unicode ------------------------
 

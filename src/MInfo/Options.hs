@@ -53,8 +53,8 @@ import Control.Lens.Lens    ( Lens', lens )
 
 -- monaderror-io -----------------------
 
-import MonadError           ( MonadError )
-import MonadError.IO.Error  ( AsIOError )
+import MonadError             ( MonadError )
+import MonadError.IO.IOError  ( AsIOError )
 
 -- monadio-plus ------------------------
 

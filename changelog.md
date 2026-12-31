@@ -1,3 +1,7 @@
+1.0.3.8 2026-12-31
+==================
+- update for fpath ≥ 1.3.9.0 (particulaly: the FilenamExtension type)
+
 1.0.3.7 2022-12-04
 ==================
 - use data.aeson >= 2
